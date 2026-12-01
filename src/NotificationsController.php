@@ -149,7 +149,7 @@ class NotificationsController {
 
 		$custom = $request->get_param( 'custom' );
 
-		if ( empty( $custom ) ) {
+		if ( ! \is_string( $custom ) || empty( $custom ) ) {
 			return new \WP_Error(
 				'rest_paypal_empty_custom_variable',
 				\__( 'Empty `custom` PayPal variable.', 'pronamic_ideal' ),
@@ -239,7 +239,9 @@ class NotificationsController {
 			case Statuses::CANCELED_REVERSAL:
 				break;
 			case Statuses::COMPLETED:
-				$payment->set_transaction_id( $request->get_param( 'txn_id' ) );
+				$txn_id = $request->get_param( 'txn_id' );
+
+				$payment->set_transaction_id( \is_string( $txn_id ) ? $txn_id : null );
 				$payment->set_status( PaymentStatus::SUCCESS );
 
 				break;
@@ -263,7 +265,7 @@ class NotificationsController {
 				$mc_gross    = $request->get_param( 'mc_gross' );
 				$mc_currency = $request->get_param( 'mc_currency' );
 
-				if ( null !== $mc_gross && null !== $mc_currency ) {
+				if ( null !== $mc_gross && \is_string( $mc_currency ) ) {
 					$gross = new Money( $mc_gross, $mc_currency );
 
 					$refunded_amount = $gross->absolute();
@@ -273,7 +275,7 @@ class NotificationsController {
 
 				$transaction_id = $request->get_param( 'parent_txn_id' );
 
-				if ( null !== $transaction_id ) {
+				if ( \is_string( $transaction_id ) ) {
 					$payment->set_transaction_id( $transaction_id );
 				}
 
@@ -315,7 +317,7 @@ class NotificationsController {
 	public function rest_api_paypal_cancel_return_permission( WP_REST_Request $request ) {
 		$payment_id = $request->get_param( 'payment_id' );
 
-		if ( empty( $payment_id ) ) {
+		if ( ! \is_string( $payment_id ) || empty( $payment_id ) ) {
 			return false;
 		}
 
@@ -337,7 +339,7 @@ class NotificationsController {
 	public function rest_api_paypal_cancel_return( WP_REST_Request $request ) {
 		$payment_id = $request->get_param( 'payment_id' );
 
-		$payment = \get_pronamic_payment( $payment_id );
+		$payment = \is_string( $payment_id ) ? \get_pronamic_payment( $payment_id ) : null;
 
 		if ( null === $payment ) {
 			return new \WP_Error(
@@ -345,7 +347,7 @@ class NotificationsController {
 				\sprintf(
 					/* translators: %s: Value of PayPayl `custom` parameter. */
 					\__( 'No payment found by `payment_id` variable: %s.', 'pronamic_ideal' ),
-					(string) $payment_id
+					\is_string( $payment_id ) ? $payment_id : ''
 				),
 				[
 					'status' => 404,
