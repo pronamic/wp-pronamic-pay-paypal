@@ -339,7 +339,11 @@ class NotificationsController {
 	public function rest_api_paypal_cancel_return( WP_REST_Request $request ) {
 		$payment_id = $request->get_param( 'payment_id' );
 
-		$payment = \is_string( $payment_id ) ? \get_pronamic_payment( $payment_id ) : null;
+		$payment = null;
+
+		if ( \is_string( $payment_id ) ) {
+			$payment = \get_pronamic_payment( $payment_id );
+		}
 
 		if ( null === $payment ) {
 			return new \WP_Error(
