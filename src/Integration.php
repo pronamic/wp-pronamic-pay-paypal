@@ -57,13 +57,10 @@ class Integration extends AbstractGatewayIntegration {
 				'webscr_url'    => 'https://www.paypal.com/cgi-bin/webscr',
 				'ipn_pb_url'    => 'https://ipnpb.paypal.com/cgi-bin/webscr',
 				'provider'      => 'paypal',
-				'url'           => \__( 'https://www.paypal.com/', 'pronamic_ideal' ),
-				'product_url'   => \__( 'https://www.paypal.com/', 'pronamic_ideal' ),
+				'url'           => 'https://www.paypal.com/',
+				'product_url'   => 'https://www.paypal.com/',
 				'dashboard_url' => 'https://www.paypal.com/mep/dashboard',
-				'manual_url'    => \__(
-					'https://www.pronamicpay.com/en/manuals/how-to-connect-paypal-to-wordpress-with-pronamic-pay/',
-					'pronamic_ideal'
-				),
+				'manual_url'    => 'https://www.pronamicpay.com/en/manuals/how-to-connect-paypal-to-wordpress-with-pronamic-pay/',
 				'supports'      => [],
 			]
 		);

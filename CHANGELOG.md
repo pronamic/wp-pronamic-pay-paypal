@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased][unreleased]
 
+## [2.4.2] - 2026-12-01
+
+### Changed
+
+- The manual URL of the integration is now the English manual for all languages.
+
+### Fixed
+
+- Fixed the "Translation loading for the domain was triggered too early" notice: the URLs of the integration are no longer translated in the constructor, which could run before the `init` action.
+
+Full set of changes: [`2.4.1...2.4.2`][2.4.2]
+
 ## [2.4.1] - 2026-11-02
 
 ### Composer
@@ -167,7 +179,8 @@ Full set of changes: [`2.2.2...2.3.0`][2.3.0]
 ## [1.0.0] - 2021-08-05
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.1...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.2...HEAD
+[2.4.2]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.3.7...v2.4.0
 [2.2.2]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/2.2.1...2.2.2
