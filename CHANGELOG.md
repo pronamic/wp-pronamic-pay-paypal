@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased][unreleased]
 
+### Added
+
+- Added an optional "PDT identity token" setting to update the payment status via Payment Data Transfer (PDT) when the customer returns from PayPal.
+
+### Fixed
+
+- Fixed the Payment Data Transfer (PDT) implementation: the transaction ID is read from the `tx` GET variable and validated with a `_notify-synch` request, instead of validating the `$_POST` data with `_notify-validate`. ([#2](https://github.com/pronamic/wp-pronamic-pay-paypal/issues/2))
+- Payment status requests no longer send a request to PayPal when no PDT identity token is configured.
+
+### Removed
+
+- Removed the `NotificationValidationStatuses` class and the `Client::validate_notification()` method.
+
 ## [2.4.4] - 2026-12-01
 
 ### Fixed

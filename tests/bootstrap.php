@@ -22,7 +22,12 @@ function _manually_load_plugin() {
 
 	global $pronamic_ideal;
 
-	$pronamic_ideal = pronamic_pay_plugin();
+	$pronamic_ideal = \Pronamic\WordPress\Pay\Plugin::instance(
+		[
+			'file'             => __DIR__ . '/../pronamic-pay-paypal.php',
+			'action_scheduler' => __DIR__ . '/../vendor/woocommerce/action-scheduler/action-scheduler.php',
+		]
+	);
 }
 
 tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );

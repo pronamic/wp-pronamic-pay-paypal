@@ -28,7 +28,7 @@ class IntegrationTest extends \WP_UnitTestCase {
 	/**
 	 * Setup.
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->integration = new Integration();
@@ -40,7 +40,7 @@ class IntegrationTest extends \WP_UnitTestCase {
 	public function test_settings_fields() {
 		$fields = $this->integration->get_settings_fields();
 
-		$this->assertCount( 1, $fields );
+		$this->assertCount( 2, $fields );
 	}
 
 	/**
@@ -51,13 +51,15 @@ class IntegrationTest extends \WP_UnitTestCase {
 
 		\update_post_meta( $post_id, '_pronamic_gateway_mode', Gateway::MODE_TEST );
 		\update_post_meta( $post_id, '_pronamic_gateway_paypal_email', 'info@pronamic.nl' );
+		\update_post_meta( $post_id, '_pronamic_gateway_paypal_pdt_token', 'pdt-token' );
 
 		$config = $this->integration->get_config( $post_id );
 
 		$this->assertInstanceOf( Config::class, $config );
 		$this->assertEquals( 'info@pronamic.nl', $config->get_email() );
+		$this->assertEquals( 'pdt-token', $config->get_pdt_token() );
 		$this->assertEquals(
-			'{"mode":"test","email":"info@pronamic.nl"}',
+			'{"email":"info@pronamic.nl"}',
 			\wp_json_encode( $config )
 		);
 

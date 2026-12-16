@@ -42,16 +42,25 @@ class Config extends GatewayConfig implements \JsonSerializable {
 	private $email;
 
 	/**
+	 * Payment Data Transfer (PDT) identity token.
+	 *
+	 * @var string
+	 */
+	private $pdt_token;
+
+	/**
 	 * Construct config object.
 	 *
 	 * @param string $webscr_url The `webscr_url` URL.
 	 * @param string $ipn_pb_url The IPN post back URL.
-	 * @param string $email Email.
+	 * @param string $email      Email.
+	 * @param string $pdt_token  Payment Data Transfer (PDT) identity token.
 	 */
-	public function __construct( $webscr_url, $ipn_pb_url, $email ) {
+	public function __construct( $webscr_url, $ipn_pb_url, $email, $pdt_token = '' ) {
 		$this->webscr_url = $webscr_url;
 		$this->ipn_pb_url = $ipn_pb_url;
 		$this->email      = $email;
+		$this->pdt_token  = $pdt_token;
 	}
 
 	/**
@@ -81,6 +90,16 @@ class Config extends GatewayConfig implements \JsonSerializable {
 	 */
 	public function get_email() {
 		return $this->email;
+	}
+
+	/**
+	 * Get Payment Data Transfer (PDT) identity token.
+	 *
+	 * @link https://developer.paypal.com/api/nvp-soap/payment-data-transfer/
+	 * @return string
+	 */
+	public function get_pdt_token() {
+		return $this->pdt_token;
 	}
 
 	/**

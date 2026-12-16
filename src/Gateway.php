@@ -235,38 +235,78 @@ class Gateway extends Core_Gateway {
 	/**
 	 * Update status of the specified payment.
 	 *
+	 * Uses Payment Data Transfer (PDT) if a PDT identity token is configured.
+	 * PayPal returns the customer with the transaction ID in the `tx` GET
+	 * variable. Without a `tx` variable, for example during a payment status
+	 * check, the transaction ID of the payment is used.
+	 *
+	 * @link https://developer.paypal.com/api/nvp-soap/payment-data-transfer/
+	 * @link https://github.com/pronamic/wp-pronamic-pay-paypal/issues/2
 	 * @param Payment $payment Payment.
 	 * @return void
+	 * @throws \Exception Throws exception when the PDT request fails or the transaction does not belong to the payment.
 	 */
 	public function update_status( Payment $payment ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$valid = $this->client->validate_notification( $_POST );
-
-		if ( ! $valid ) {
+		if ( '' === $this->config->get_pdt_token() ) {
 			return;
 		}
 
-		// Transaction ID.
-		// phpcs:ignore WordPress.Security.NonceVerification
-		if ( \array_key_exists( 'txn_id', $_POST ) ) {
-			// phpcs:ignore WordPress.Security.NonceVerification
-			$transaction_id = \sanitize_text_field( \wp_unslash( $_POST['txn_id'] ) );
+		$tx = $payment->get_transaction_id();
 
-			$payment->set_transaction_id( $transaction_id );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( \array_key_exists( 'tx', $_GET ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$tx = \sanitize_text_field( \wp_unslash( $_GET['tx'] ) );
+		}
+
+		if ( null === $tx || '' === $tx ) {
+			return;
+		}
+
+		$data = $this->client->get_pdt_transaction( $tx );
+
+		/**
+		 * Check that the transaction belongs to this payment, so that the
+		 * `tx` of another transaction cannot update this payment.
+		 */
+		$custom = '';
+
+		if ( \array_key_exists( 'custom', $data ) ) {
+			$custom = $data['custom'];
+		}
+
+		if ( (string) $payment->get_id() !== $custom ) {
+			throw new \Exception(
+				\sprintf(
+					'PayPal transaction `%s` does not belong to payment `%s`.',
+					$tx,
+					(string) $payment->get_id()
+				)
+			);
+		}
+
+		// Transaction ID.
+		if ( \array_key_exists( 'txn_id', $data ) && '' !== $data['txn_id'] ) {
+			$payment->set_transaction_id( $data['txn_id'] );
 		}
 
 		// Status.
-		// phpcs:ignore WordPress.Security.NonceVerification
-		if ( \array_key_exists( 'payment_status', $_POST ) ) {
-			// phpcs:ignore WordPress.Security.NonceVerification
-			$payment_status = \sanitize_text_field( \wp_unslash( $_POST['payment_status'] ) );
-
-			$status = Statuses::transform( $payment_status );
+		if ( \array_key_exists( 'payment_status', $data ) ) {
+			$status = Statuses::transform( $data['payment_status'] );
 
 			if ( null !== $status ) {
 				$payment->set_status( $status );
 			}
 		}
+
+		// Note.
+		$payment->add_note(
+			\sprintf(
+				'<p>%s</p><pre>%s</pre>',
+				\__( 'Received PayPal Payment Data Transfer (PDT) response:', 'pronamic_ideal' ),
+				\esc_html( (string) \wp_json_encode( $data, \JSON_PRETTY_PRINT ) )
+			)
+		);
 	}
 
 	/**
