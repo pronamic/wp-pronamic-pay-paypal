@@ -28,7 +28,7 @@ class ClientTest extends \WP_UnitTestCase {
 	/**
 	 * Setup.
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->client = new Client(

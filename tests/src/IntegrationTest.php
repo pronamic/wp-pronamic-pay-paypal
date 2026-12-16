@@ -28,7 +28,7 @@ class IntegrationTest extends \WP_UnitTestCase {
 	/**
 	 * Setup.
 	 */
-	public function setUp() {
+	public function setUp(): void {
 		parent::setUp();
 
 		$this->integration = new Integration();
@@ -59,7 +59,7 @@ class IntegrationTest extends \WP_UnitTestCase {
 		$this->assertEquals( 'info@pronamic.nl', $config->get_email() );
 		$this->assertEquals( 'pdt-token', $config->get_pdt_token() );
 		$this->assertEquals(
-			'{"mode":"test","email":"info@pronamic.nl"}',
+			'{"email":"info@pronamic.nl"}',
 			\wp_json_encode( $config )
 		);
 
