@@ -138,6 +138,30 @@ class Integration extends AbstractGatewayIntegration {
 			'tooltip'  => \__( 'Enter your PayPal account\'s email.', 'pronamic_ideal' ),
 		];
 
+		// Payment Data Transfer (PDT) identity token.
+		$fields[] = [
+			'section'     => 'general',
+			'meta_key'    => '_pronamic_gateway_paypal_pdt_token',
+			'title'       => \__( 'PDT identity token', 'pronamic_ideal' ),
+			'type'        => 'text',
+			'classes'     => [ 'regular-text', 'code' ],
+			'tooltip'     => \__(
+				'Optional. Enter your PayPal Payment Data Transfer (PDT) identity token to update the payment status when the customer returns from PayPal.',
+				'pronamic_ideal'
+			),
+			'description' => \sprintf(
+				'%s<br /><a href="%s" target="_blank">%s</a>',
+				\__(
+					'You can find this token in your PayPal account under Account settings » Website payments » Website preferences, after turning on Auto return and Payment data transfer.',
+					'pronamic_ideal'
+				),
+				\esc_url(
+					'https://www.paypal.com/c2/cshelp/article/how-do-i-enable-payment-data-transfer-pdt-token-help542'
+				),
+				\__( 'How do I enable Payment Data Transfer (PDT)?', 'pronamic_ideal' )
+			),
+		];
+
 		// Return fields.
 		return $fields;
 	}
@@ -149,9 +173,10 @@ class Integration extends AbstractGatewayIntegration {
 	 * @return Config
 	 */
 	public function get_config( $post_id ) {
-		$email = $this->get_meta( $post_id, 'paypal_email' );
+		$email     = $this->get_meta( $post_id, 'paypal_email' );
+		$pdt_token = $this->get_meta( $post_id, 'paypal_pdt_token' );
 
-		return new Config( $this->webscr_url, $this->ipn_pb_url, $email );
+		return new Config( $this->webscr_url, $this->ipn_pb_url, $email, $pdt_token );
 	}
 
 	/**
