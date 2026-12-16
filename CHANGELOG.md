@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased][unreleased]
 
+## [2.4.5] - 2026-12-16
+
 ### Added
 
 - Added an optional "PDT identity token" setting to update the payment status via Payment Data Transfer (PDT) when the customer returns from PayPal.
@@ -18,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - Removed the `NotificationValidationStatuses` class and the `Client::validate_notification()` method.
+
+Full set of changes: [`2.4.4...2.4.5`][2.4.5]
 
 ## [2.4.4] - 2026-12-01
 
@@ -208,7 +212,8 @@ Full set of changes: [`2.2.2...2.3.0`][2.3.0]
 ## [1.0.0] - 2021-08-05
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.4...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.5...HEAD
+[2.4.5]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.4...v2.4.5
 [2.4.4]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.3...v2.4.4
 [2.4.3]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.2...v2.4.3
 [2.4.2]: https://github.com/pronamic/wp-pronamic-pay-paypal/compare/v2.4.1...v2.4.2
